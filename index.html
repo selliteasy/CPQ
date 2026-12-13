@@ -734,6 +734,10 @@ input.range.oos{accent-color:#d98324}
 .cfg-view.dwg{background:#f4f7f7}
 
 /* ===== Sell It Easy additions ===== */
+/* Embedded in the website (iframe, or ?embed=1): the host page already shows the Sell It Easy logo */
+html.embedded .brand-logo,html.embedded .brand .tagsep,html.embedded .cover-logo,html.embedded .close-logo{display:none!important}
+html.embedded .brand .tag{padding-left:2px}
+
 .cta2col{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:30px;align-items:start}
 .office.consult{display:flex;flex-direction:column;align-items:flex-start}
 .scanform .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -824,13 +828,13 @@ const SITE = {
   home:'https://www.selliteasy.tech/',
   consult:'https://calendar.app.google/MjKxjdWhhpRkvsE38'   // Google Calendar booking page
 };
-/* Sales-process-scan form. A static page cannot send e-mail itself, so submissions go to a form relay.
-   Default: FormSubmit (no account needed). The FIRST submission triggers an activation e-mail to the
-   recipient that must be confirmed once; after that every request arrives in the inbox.
-   To switch to another relay (or a native Webflow form), change `endpoint`. */
-const FORM = {
-  to:'marc.demey@selliteasy.tech',
-  endpoint:'https://formsubmit.co/ajax/marc.demey@selliteasy.tech'
+/* The scan request is handled by the native Webflow contact form on the page that embeds this demo.
+   Embedded: the button asks the parent page to scroll to its #scan form (window.postMessage).
+   Opened on its own: the button opens the demo page on the website, at the form. */
+const SCAN_PAGE = {
+  en:'https://www.selliteasy.tech/demo/cpq#scan',
+  nl:'https://www.selliteasy.tech/nl/demo/cpq#scan',
+  fr:'https://www.selliteasy.tech/fr/demo/cpq#scan'
 };
 let LANG='en';
 let ROLE='agent';
@@ -1175,9 +1179,9 @@ payoff:{
  fr:{eyebrow:'Le résultat', h2:'Ce qui change quand la complexité<br>cesse d’être le goulot.', lead:'Voici ce que résument ces dernières minutes — les résultats que Sell It Easy aide les industriels à atteindre avec la solution CPQ adaptée à leur complexité. Les chiffres sont des estimations indicatives « jusqu’à ».', upto:'jusqu’à', stats:[['90',' %','Des devis plus rapides','De jours d’allers-retours avec les experts à des minutes pour tous.'],['99',' %','Devis & commandes sans erreur','Les combinaisons impossibles ne se vendent pas — les commandes erronées n’atteignent plus la production.'],['80',' %','Des cycles de vente plus courts','Moins de transferts, des validations plus rapides — et revendeurs et clients se servent eux-mêmes.'],['20',' %','De taux de gain en plus','Des offres plus rapides, plus justes et cohérentes gagnent plus souvent.'],['+','marge','Protégée & visible','Les seuils de remise et les calculs de marge en temps réel permettent de garder la rentabilité sous contrôle. Un bon positionnement des variantes et options stimule les ventes.'],['5',' étapes','Du scan à la mise en service','Analyser, composer, implémenter, former — et rester à l’épreuve du futur.']], foot:['Cycles de vente plus courts','Commandes sans erreur','Revendeurs & clients en self-service','Déploiement multipays & multicanal','Une seule source de vérité produit']}
 },
 close:{
- en:{h1:'Your product.<br>Your rules. <span class="kw">Live.</span>', lead:'What you just drove was a generic demo. The real value shows when a CPQ solution is shaped around <b>your</b> products, prices, documents and systems. Sell It Easy gets you there — from a sales-process scan to choosing, implementing and adopting the solution that fits your complexity.', cTag:"Free", cTitle:"Book a consultation", cText:"Pick a slot in our calendar and talk through your sales process with a specialist.", cBtn:"Choose a time slot", sTag:"Scan", sTitle:"Request a sales process scan", sText:"Find out where you’re losing deals. Leave your details and we’ll be in touch as soon as possible.", fFirst:"First name", fEmail:"Email address", fCompany:"Company name", fMsg:"How can we help you?", fOptin:"Stay up to date on the possibilities of CPQ and our products & services", fPrivacy:"We use these details to handle your request — and, only if you tick the box above, to keep you informed.", fSubmit:"Request my scan", fSending:"Sending…", fError:"Something went wrong. Please try again, or email us at {mail}.", fThanks:"Thank you, {n}!", fThanksText:"Your scan request has been sent. We’ll be in touch as soon as possible.", cta1:'↺ Run it again on another product', cta2:'selliteasy.tech'},
- nl:{h1:'Uw product.<br>Uw regels. <span class="kw">Live.</span>', lead:'Wat u net bestuurde was een generieke demo. De échte waarde toont zich wanneer een CPQ-oplossing zich rond <b>uw</b> producten, prijzen, documenten en systemen plooit. Sell It Easy brengt u daar — van een verkoopprocesscan tot het kiezen, implementeren en adopteren van de oplossing die bij uw complexiteit past.', cTag:"Gratis", cTitle:"Boek een consultatie", cText:"Kies een moment in onze agenda en overloop uw verkoopproces met een specialist.", cBtn:"Kies een tijdslot", sTag:"Scan", sTitle:"Vraag een verkoopprocesscan aan", sText:"Ontdek waar u deals verliest. Laat uw gegevens achter en we nemen zo snel mogelijk contact op.", fFirst:"Voornaam", fEmail:"E-mailadres", fCompany:"Bedrijfsnaam", fMsg:"Hoe kunnen we u helpen?", fOptin:"Blijf op de hoogte van de mogelijkheden van CPQ en van onze producten & diensten", fPrivacy:"We gebruiken deze gegevens om uw aanvraag te behandelen — en enkel als u het vakje hierboven aanvinkt, om u op de hoogte te houden.", fSubmit:"Vraag mijn scan aan", fSending:"Verzenden…", fError:"Er liep iets mis. Probeer het opnieuw of mail ons op {mail}.", fThanks:"Bedankt, {n}!", fThanksText:"Uw scanaanvraag is verstuurd. We nemen zo snel mogelijk contact met u op.", cta1:'↺ Opnieuw met ander product', cta2:'selliteasy.tech'},
- fr:{h1:'Votre produit.<br>Vos règles. <span class="kw">En direct.</span>', lead:'Ce que vous venez de piloter était une démo générique. La vraie valeur apparaît quand une solution CPQ s’articule autour de <b>vos</b> produits, prix, documents et systèmes. Sell It Easy vous y amène — du scan de votre processus de vente au choix, à l’implémentation et à l’adoption de la solution adaptée à votre complexité.', cTag:"Gratuit", cTitle:"Réservez une consultation", cText:"Choisissez un créneau dans notre agenda et passez en revue votre processus de vente avec un spécialiste.", cBtn:"Choisir un créneau", sTag:"Scan", sTitle:"Demandez un scan de votre processus de vente", sText:"Découvrez où vous perdez des affaires. Laissez vos coordonnées et nous vous recontacterons au plus vite.", fFirst:"Prénom", fEmail:"Adresse e-mail", fCompany:"Nom de l’entreprise", fMsg:"Comment pouvons-nous vous aider ?", fOptin:"Restez informé des possibilités du CPQ et de nos produits & services", fPrivacy:"Nous utilisons ces données pour traiter votre demande — et, uniquement si vous cochez la case ci-dessus, pour vous tenir informé.", fSubmit:"Demander mon scan", fSending:"Envoi…", fError:"Une erreur s’est produite. Réessayez ou écrivez-nous à {mail}.", fThanks:"Merci, {n} !", fThanksText:"Votre demande de scan a été envoyée. Nous vous recontacterons au plus vite.", cta1:'↺ Recommencer avec autre produit', cta2:'selliteasy.tech'}
+ en:{h1:'Your product.<br>Your rules. <span class="kw">Live.</span>', lead:'What you just drove was a generic demo. The real value shows when a CPQ solution is shaped around <b>your</b> products, prices, documents and systems. Sell It Easy gets you there — from a sales-process scan to choosing, implementing and adopting the solution that fits your complexity.', cTag:"Free", cTitle:"Book a consultation", cText:"Pick a slot in our calendar and talk through your sales process with a specialist.", cBtn:"Choose a time slot", sTag:"Scan", sTitle:"Request a sales process scan", sText:"Find out where you’re losing deals. Leave your details in the form below and we’ll be in touch as soon as possible.", fSubmit:"Request my scan", fNote:"Request for a sales process scan (via the CPQ demo, product explored: {p}).", cta1:'↺ Run it again on another product', cta2:'selliteasy.tech'},
+ nl:{h1:'Uw product.<br>Uw regels. <span class="kw">Live.</span>', lead:'Wat u net bestuurde was een generieke demo. De échte waarde toont zich wanneer een CPQ-oplossing zich rond <b>uw</b> producten, prijzen, documenten en systemen plooit. Sell It Easy brengt u daar — van een verkoopprocesscan tot het kiezen, implementeren en adopteren van de oplossing die bij uw complexiteit past.', cTag:"Gratis", cTitle:"Boek een consultatie", cText:"Kies een moment in onze agenda en overloop uw verkoopproces met een specialist.", cBtn:"Kies een tijdslot", sTag:"Scan", sTitle:"Vraag een verkoopprocesscan aan", sText:"Ontdek waar u deals verliest. Laat uw gegevens achter in het formulier hieronder en we nemen zo snel mogelijk contact op.", fSubmit:"Vraag mijn scan aan", fNote:"Aanvraag voor een verkoopprocesscan (via de CPQ-demo, bekeken product: {p}).", cta1:'↺ Opnieuw met ander product', cta2:'selliteasy.tech'},
+ fr:{h1:'Votre produit.<br>Vos règles. <span class="kw">En direct.</span>', lead:'Ce que vous venez de piloter était une démo générique. La vraie valeur apparaît quand une solution CPQ s’articule autour de <b>vos</b> produits, prix, documents et systèmes. Sell It Easy vous y amène — du scan de votre processus de vente au choix, à l’implémentation et à l’adoption de la solution adaptée à votre complexité.', cTag:"Gratuit", cTitle:"Réservez une consultation", cText:"Choisissez un créneau dans notre agenda et passez en revue votre processus de vente avec un spécialiste.", cBtn:"Choisir un créneau", sTag:"Scan", sTitle:"Demandez un scan de votre processus de vente", sText:"Découvrez où vous perdez des affaires. Laissez vos coordonnées dans le formulaire ci-dessous et nous vous recontacterons au plus vite.", fSubmit:"Demander mon scan", fNote:"Demande de scan du processus de vente (via la démo CPQ, produit exploré : {p}).", cta1:'↺ Recommencer avec autre produit', cta2:'selliteasy.tech'}
 }
 };
 const c = s => (C[s] && (C[s][LANG]||C[s].en)) || {};
@@ -2762,51 +2766,18 @@ function rPayoff(){ const x=c('payoff');
 }
 
 /* ===================== CLOSE ===================== */
-/* ---------- sales-process-scan form ---------- */
-let SCAN={}, SCAN_SENT=null;
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-function scanKeep(el){ SCAN[el.name]= el.type==='checkbox'? el.checked : el.value; }
+/* ---------- sales-process-scan request ---------- */
 function scanBlock(x){
-  if(SCAN_SENT) return `<div class="office scanform done"><div class="od">${x.sTag}</div>
-    <div class="on">✓ ${x.fThanks.replace('{n}',esc(SCAN_SENT))}</div><div class="oa">${x.fThanksText}</div></div>`;
-  const inp=(n,type,ph,ac)=>`<input name="${n}" type="${type}" required autocomplete="${ac}" placeholder="${ph}" aria-label="${ph}" value="${esc(SCAN[n])}" oninput="scanKeep(this)">`;
-  return `<form class="office scanform" id="scanForm" novalidate onsubmit="return sendScan(event)">
+  return `<div class="office scanform">
     <div class="od">${x.sTag}</div><div class="on">${x.sTitle}</div><div class="oa">${x.sText}</div>
-    <div class="fgrid">
-      ${inp('first_name','text',x.fFirst,'given-name')}
-      ${inp('email','email',x.fEmail,'email')}
-      ${inp('company','text',x.fCompany,'organization')}
-      <textarea name="message" rows="3" placeholder="${x.fMsg}" aria-label="${x.fMsg}" oninput="scanKeep(this)">${esc(SCAN.message)}</textarea>
-    </div>
-    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="optin"><input type="checkbox" name="newsletter" ${SCAN.newsletter?'checked':''} onchange="scanKeep(this)"><span>${x.fOptin}</span></label>
-    <p class="privacy">${x.fPrivacy}</p>
-    <div class="fstatus" id="scanStatus" role="status" aria-live="polite"></div>
-    <button class="btn primary sm" type="submit" id="scanBtn">${x.fSubmit}</button>
-  </form>`;
+    <button class="btn primary sm" type="button" onclick="requestScan()" style="margin-top:20px">${x.fSubmit}</button>
+  </div>`;
 }
-function mailtoScan(d){ const b=`First name: ${d.first_name}\nEmail: ${d.email}\nCompany: ${d.company}\n\n${d.message||''}`;
-  return `mailto:${FORM.to}?subject=${encodeURIComponent('Sales process scan request — '+(d.company||''))}&body=${encodeURIComponent(b)}`; }
-async function sendScan(e){ e.preventDefault();
-  const fm=e.target, x=c('close'), st=document.getElementById('scanStatus'), bt=document.getElementById('scanBtn');
-  if(!fm.reportValidity()) return false;
-  const d=Object.fromEntries(new FormData(fm));
-  if(d._honey) return false;                                   // bot trap
-  const payload={ _subject:'Sales process scan request — '+d.company, _template:'table', _captcha:'false',
-    'First name':d.first_name, email:d.email, 'Company':d.company, 'Message':d.message||'—',
-    'Newsletter opt-in':d.newsletter?'Yes':'No', 'Demo language':LANG.toUpperCase(),
-    'Product explored in demo':curProduct().name, 'Page':document.referrer||location.href };
-  bt.disabled=true; st.className='fstatus'; st.textContent=x.fSending;
-  try{
-    const r=await fetch(FORM.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok || String(j.success)!=='true') throw new Error(j.message||('HTTP '+r.status));
-    SCAN_SENT=d.first_name; SCAN={}; rClose();
-  }catch(err){
-    bt.disabled=false; st.className='fstatus err';
-    st.innerHTML=x.fError.replace('{mail}',`<a href="${mailtoScan(d)}">${FORM.to}</a>`);
-  }
-  return false;
+function requestScan(){
+  const x=c('close'), note=x.fNote.replace('{p}', pcap(curProduct()));
+  const embedded = window.parent && window.parent!==window;
+  if(embedded){ window.parent.postMessage({type:'sie:scan', lang:LANG, product:curProduct().id, note}, '*'); return; }
+  window.open(SCAN_PAGE[LANG]||SCAN_PAGE.en, '_blank', 'noopener');
 }
 
 function rClose(){ const x=c('close');
@@ -2856,6 +2827,12 @@ function setTheme(m){ THEME=m; document.documentElement.setAttribute('data-theme
 document.getElementById('themeBtn').onclick=()=>{ setTheme(THEME==='dark'?'light':'dark');
   const id=SCENES[idx].id; if(id==='integrations') drawHub(); };
 
+/* embed mode: automatic inside an iframe; force with ?embed=1 or ?embed=0 */
+(function(){
+  var p=new URLSearchParams(location.search).get('embed'), framed=false;
+  try{ framed = window.self!==window.top; }catch(e){ framed=true; }
+  if(p==='1' || (p!=='0' && framed)) document.documentElement.classList.add('embedded');
+})();
 /* init */
 document.documentElement.setAttribute('data-theme','light');
 document.getElementById('brandLogo').innerHTML=LOGO;

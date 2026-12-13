@@ -24,14 +24,20 @@ Add an **Embed** element to the Webflow page and paste the code below. On the Du
         loading="lazy"></iframe>
 ```
 
-## Before go-live: activate the scan request form (one time only)
-The "Request a sales process scan" form on the last screen sends requests to marc.demey@selliteasy.tech through FormSubmit, a free form-to-email service.
+## Where the demo lives on the website
+- https://www.selliteasy.tech/demo/cpq
+- https://www.selliteasy.tech/nl/demo/cpq
+- https://www.selliteasy.tech/fr/demo/cpq
 
-1. Open the live address, go to the last screen and send one test request.
-2. Marc receives an email from FormSubmit with an activation link. Click it.
-3. From then on, every request arrives in Marc's inbox.
+Each page embeds this demo in an iframe, with the site's own contact form (id `scan`) underneath.
 
-Until this is done, visitors who use the form see an error message with an email link instead.
+## Sales process scan button
+"Request my scan" on the last screen does not send anything itself:
+- **Embedded on the website:** it asks the page to scroll to the Webflow contact form (`#scan`) and pre-fills the message with the product explored. Form submissions are handled by Webflow (email notification + Make webhook).
+- **Opened on its own:** it opens the matching demo page on the website, at the form.
+
+## Logos
+When the demo runs inside a website (iframe), it hides its own Sell It Easy logos, because the website shows them already. Opened on its own, the logos are shown. Force either version with `?embed=1` (no logos) or `?embed=0` (logos).
 
 ## Changing the demo later
 1. Replace `index.html` in this repository with the new version (**Add file → Upload files**, keep the name `index.html`).
