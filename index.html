@@ -737,6 +737,18 @@ input.range.oos{accent-color:#d98324}
 /* Embedded in the website (iframe, or ?embed=1): the host page already shows the Sell It Easy logo */
 html.embedded .brand-logo,html.embedded .brand .tagsep,html.embedded .cover-logo,html.embedded .close-logo{display:none!important}
 html.embedded .brand .tag{padding-left:2px}
+/* Auto-height mode: only after the host page confirms it can resize the iframe (handshake).
+   The document then grows to its content; the host sets the iframe height to match. */
+html.autoh,html.autoh body{height:auto;overflow:visible}
+html.autoh .app{height:auto}
+html.autoh .stage{overflow:visible}
+html.autoh .scene{position:relative;inset:auto;display:none;overflow:visible;opacity:1;visibility:visible;transform:none;transition:none}
+html.autoh .scene.active{display:block;animation:sieIn .35s ease}
+@keyframes sieIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.autoh #cover .wrap{min-height:620px;padding-top:44px;padding-bottom:44px}
+html.autoh #configure.scene{height:820px}
+@media (max-width:1080px){html.autoh #configure.scene{height:auto}html.autoh .mode-body,html.autoh .pm{height:auto;overflow:visible}}
+@media (prefers-reduced-motion:reduce){html.autoh .scene.active{animation:none}}
 
 .cta2col{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:30px;align-items:start}
 .office.consult{display:flex;flex-direction:column;align-items:flex-start}
@@ -2337,7 +2349,9 @@ const stage=document.getElementById('stage');
 SCENES.forEach(s=>{ const el=document.createElement('section'); el.className='scene'; el.id=s.id; stage.appendChild(el); });
 const RENDER={cover:rCover,problem:rProblem,pick:rPick,configure:rConfigure,price:rPrice,quote:rQuote,roles:rRoles,workflow:rWorkflow,i18n:rI18n,integrations:rIntegrations,bi:rBI,payoff:rPayoff,close:rClose};
 
+let lastIdx=null;
 function render(){ const s=SCENES[idx]; RENDER[s.id]();
+  if(lastIdx!==null && lastIdx!==idx && window.SIE_STEP) window.SIE_STEP(); lastIdx=idx;
   document.querySelectorAll('.scene').forEach(x=>x.classList.toggle('active',x.id===s.id));
   document.getElementById('prevBtn').disabled=idx===0;
   document.getElementById('nextBtn').disabled=idx===SCENES.length-1;
@@ -2832,6 +2846,28 @@ document.getElementById('themeBtn').onclick=()=>{ setTheme(THEME==='dark'?'light
   var p=new URLSearchParams(location.search).get('embed'), framed=false;
   try{ framed = window.self!==window.top; }catch(e){ framed=true; }
   if(p==='1' || (p!=='0' && framed)) document.documentElement.classList.add('embedded');
+})();
+/* auto-height handshake with the host page (embedded only).
+   demo -> host: sie:hello, sie:height {h}, sie:step   ·   host -> demo: sie:autoheight */
+(function(){
+  if(!document.documentElement.classList.contains('embedded')) return;
+  var host=window.parent; if(!host || host===window) return;
+  var on=false, last=0;
+  function send(t,x){ try{ var m={type:t}; if(x) for(var k in x) m[k]=x[k]; host.postMessage(m,'*'); }catch(e){} }
+  function height(){ var a=document.querySelector('.app'); return a? Math.ceil(a.getBoundingClientRect().height) : 0; }
+  function report(){ if(!on) return; var h=height(); if(h && Math.abs(h-last)>1){ last=h; send('sie:height',{h:h}); } }
+  window.addEventListener('message',function(e){
+    if(e.source!==host) return; var d=e.data||{};
+    if(d.type==='sie:autoheight' && !on){
+      on=true; document.documentElement.classList.add('autoh');
+      if(window.ResizeObserver) new ResizeObserver(function(){ setTimeout(report,0); }).observe(document.querySelector('.app'));
+      else setInterval(report,500);
+      report();
+    }
+  });
+  window.SIE_STEP=function(){ if(on){ setTimeout(function(){ report(); send('sie:step'); },0); } };
+  setInterval(report,1000); /* safety net: rAF/ResizeObserver can pause in off-screen frames */
+  [0,600,1500,3500].forEach(function(t){ setTimeout(function(){ if(!on) send('sie:hello'); },t); });
 })();
 /* init */
 document.documentElement.setAttribute('data-theme','light');
