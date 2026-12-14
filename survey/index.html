@@ -903,7 +903,7 @@ function sendViaHost(payload) {
     const c = payload.answers.contact || {};
     const fields = {
       survey: "Turning & milling market study", language: payload.lang, version: payload.version, reference: payload.ref || "",
-      name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || "",
+      contact_name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || "",
       summary: summaryText(payload.answers), answers_json: JSON.stringify(payload.answers)
     };
     let settled = false;

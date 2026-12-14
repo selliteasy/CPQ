@@ -68,7 +68,7 @@ A short market-study questionnaire (EN / NL / FR) for turning and milling compan
 Each page shows the survey in an iframe (`id="cpq-survey"`). The page's footer code resizes the iframe to fit each step and scrolls to its top when the visitor moves on.
 
 ## Where the answers go
-The survey does not send anything itself. On submit it hands the answers to the website page, which submits them through a hidden Webflow form named **CPQ Survey** (`id="cpq-survey-form"`). Responses therefore appear in Webflow under **Site settings → Forms**, with the site's usual form notifications. Fields: survey, language, version, reference, name, company, email, phone, summary (readable, in English) and answers_json (all answers).
+The survey does not send anything itself. On submit it hands the answers to the website page, which submits them through a hidden Webflow form named **CPQ Survey** (`id="cpq-survey-form"`). Responses therefore appear in Webflow under **Site settings → Forms**, with the site's usual form notifications. Fields: survey, language, version, reference, contact_name, company, email, phone, summary (readable, in English) and answers_json (all answers).
 
 Opened on its own (outside the website), the survey redirects to the matching website page, so answers are never lost. Add `?standalone=1` to view it on its own anyway, or `?review=1` to see all texts side by side for translation checks.
 
